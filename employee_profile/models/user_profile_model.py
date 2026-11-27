@@ -15,6 +15,7 @@ class UserProfile(models.Model):
 
     department_name = fields.Char(
         string='Department Name',
+        required=True,
         tracking=True,
     )
 
@@ -23,10 +24,9 @@ class UserProfile(models.Model):
         tracking=True,
     )
 
-    notes = fields.Text(
-        string='Notes',
-        tracking=True,
-    )
+    # Additional Information
+    notes = fields.Text(string='Notes')
+    descriptions = fields.Html(string='Description')
 
     employment_type = fields.Selection([
         ('employment', 'Employee'),
@@ -37,14 +37,15 @@ class UserProfile(models.Model):
         tracking=True,
     )
 
-    # Related image from the linked Odoo user
-    user_avatar = fields.Image(
-        string='User Avatar',
-        related='user_id.avatar_128',
-        readonly=True,
+    active = fields.Boolean(
+        string='Active',
+        default=True
     )
 
-    user_profile = fields.Image(
-        string='User Profile',
-        related='user_id.image_1920',
+    # Related image from the linked Odoo user
+
+    user_avatar = fields.Image(
+        string='Profile Image',
+        max_width=1024,
+        max_height=1024
     )
