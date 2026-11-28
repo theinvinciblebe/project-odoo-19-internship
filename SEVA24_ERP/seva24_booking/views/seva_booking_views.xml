@@ -32,7 +32,6 @@
         <field name="arch" type="xml">
             <form string="Booking">
 
-
                 <header>
 
                     <button name="action_confirm"
@@ -75,12 +74,12 @@
                         <group string="Booking Information">
                             <field name="booking_date"/>
                             <field name="active"/>
+                            <field name="scheduled"/>
                         </group>
                     </group>
 
                     <group string="Service Information">
                         <field name="service_address"/>
-                        <field name="description"/>
                     </group>
 
                     <notebook>

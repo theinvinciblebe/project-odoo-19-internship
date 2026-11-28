@@ -7,10 +7,6 @@ class SevaBooking(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'create_date desc'
 
-    # =====================================
-    # Booking Information
-    # =====================================
-
     name = fields.Char(
         string='Booking Reference',
         required=True,
@@ -86,9 +82,7 @@ class SevaBooking(models.Model):
         required=True
     )
 
-    # =====================================
     # Related Records
-    # =====================================
 
     quotation_line_ids = fields.One2many(
         'seva.booking.line',
@@ -102,9 +96,7 @@ class SevaBooking(models.Model):
         string='Assigned Members'
     )
 
-    # =====================================
     # Quotation Totals
-    # =====================================
 
     subtotal = fields.Float(
         string='Subtotal',
@@ -181,9 +173,7 @@ class SevaBooking(models.Model):
                     subtotal + adjustment + tax
             )
 
-    # =====================================
     # Sequence
-    # =====================================
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -197,45 +187,40 @@ class SevaBooking(models.Model):
 
         return super().create(vals_list)
 
+    def action_confirm(self):
+        for booking in self:
+            if booking.state != 'booked':
+                continue
 
-# =====================================
-# Booking Actions
-# =====================================
-
-def action_confirm(self):
-    for booking in self:
-        if booking.state != 'booked':
-            continue
-
-        booking.write({
-            'state': 'confirmed'
-        })
+            booking.write({
+                'state': 'confirmed'
+            })
 
 
-def action_reschedule(self):
-    self.ensure_one()
+    def action_reschedule(self):
+        self.ensure_one()
 
-    if self.state != 'booked':
-        return False
+        if self.state != 'booked':
+            return False
 
-    return {
-        'type': 'ir.actions.act_window',
-        'name': 'Reschedule Booking',
-        'res_model': 'seva.booking.reschedule.wizard',
-        'view_mode': 'form',
-        'target': 'new',
-        'context': {
-            'default_booking_id': self.id,
-            'default_scheduled': self.scheduled,
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Reschedule Booking',
+            'res_model': 'seva.booking.reschedule.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_booking_id': self.id,
+                'default_scheduled': self.scheduled,
+            }
         }
-    }
 
 
-def action_cancel_booking(self):
-    for booking in self:
-        if booking.state != 'booked':
-            continue
+    def action_cancel_booking(self):
+        for booking in self:
+            if booking.state != 'booked':
+                continue
 
-        booking.write({
-            'state': 'cancelled'
-        })
+            booking.write({
+                'state': 'cancelled'
+            })
