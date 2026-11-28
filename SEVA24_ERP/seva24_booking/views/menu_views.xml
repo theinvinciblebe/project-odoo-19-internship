@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Application Menu -->
+    <menuitem
+        id="menu_seva24_root"
+        name="SEVA24"
+        sequence="1"
+        web_icon="seva24_booking,static/description/icon.png"
+    />
+
+    <!-- Booking Management -->
+    <menuitem
+        id="menu_seva_booking"
+        name="Booking Management"
+        parent="menu_seva24_root"
+        action="action_seva_booking"
+        sequence="10"
+    />
+
+</odoo>

@@ -12,6 +12,8 @@
         <field name="name">Employee Profile Management</field>
         <field name="res_model">user.management.profile</field>
         <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'active_test': False}</field>
+
     </record>
 
     <!-- Explicitly Bind Custom List View -->

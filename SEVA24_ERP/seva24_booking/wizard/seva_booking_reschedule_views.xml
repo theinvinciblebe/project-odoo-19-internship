@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_seva_booking_reschedule_wizard"
+            model="ir.ui.view">
+
+        <field name="name">seva.booking.reschedule.wizard.form</field>
+
+        <field name="model">seva.booking.reschedule.wizard</field>
+
+        <field name="arch" type="xml">
+            <form string="Reschedule Booking">
+
+                <group>
+                    <field name="booking_id"/>
+                    <field name="scheduled"/>
+                </group>
+
+                <footer>
+                    <button name="action_apply"
+                            string="Save Changes"
+                            type="object"
+                            class="btn-primary"/>
+
+                    <button string="Discard"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+
+            </form>
+        </field>
+
+    </record>
+
+</odoo>

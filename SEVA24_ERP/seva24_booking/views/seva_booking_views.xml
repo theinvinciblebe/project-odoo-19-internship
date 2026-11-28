@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Booking List View -->
+    <record id="view_seva_booking_list" model="ir.ui.view">
+        <field name="name">seva.booking.list</field>
+        <field name="model">seva.booking</field>
+        <field name="arch" type="xml">
+            <list string="Bookings"
+                  decoration-success="state == 'paid'"
+                  decoration-info="state == 'in_progress'"
+                  decoration-muted="state == 'cancelled'">
+
+                <field name="name"/>
+                <field name="scheduled"/>
+                <field name="customer_id"/>
+                <field name="vendor_id" string="Vendor"/>
+                <field name="state" widget="badge"/>
+                <field name="total_amount" string="Total"/>
+                <field name="booking_date" optional="hide"/>
+                <field name="phone" optional="hide"/>
+                <field name="active" optional="show"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Booking Form View -->
+    <record id="view_seva_booking_form" model="ir.ui.view">
+        <field name="name">seva.booking.form</field>
+        <field name="model">seva.booking</field>
+        <field name="arch" type="xml">
+            <form string="Booking">
+
+
+                <header>
+
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'booked'"/>
+
+                    <button name="action_reschedule"
+                            string="Reschedule"
+                            type="object"
+                            invisible="state != 'booked'"/>
+
+                    <button name="action_cancel_booking"
+                            string="Cancel Booking"
+                            type="object"
+                            confirm="Are you sure you want to cancel this booking?"
+                            invisible="state != 'booked'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="booked,confirmed,vendor_assigned,member_assigned,on_the_way,arrived,in_progress,complete,paid"/>
+
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Customer Information">
+                            <field name="customer_id"/>
+                            <field name="phone"/>
+                        </group>
+
+                        <group string="Booking Information">
+                            <field name="booking_date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group string="Service Information">
+                        <field name="service_address"/>
+                        <field name="description"/>
+                    </group>
+
+                    <notebook>
+
+                        <!-- Quotation Details -->
+                        <page string="Quotation Details">
+                            <group>
+                                <field name="quotation_line_ids">
+                                    <list editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="description"/>
+                                        <field name="quantity"/>
+                                        <field name="price_unit"/>
+                                        <field name="adjustment"/>
+                                        <field name="tax_ids" widget="many2many_tags"/>
+                                    </list>
+                                </field>
+                            </group>
+                            <group class="oe_subtotal_footer" col="2">
+                                <field name="subtotal" readonly="1"/>
+                                <field name="adjustment_total" readonly="1"/>
+                                <field name="tax_total" readonly="1"/>
+                                <field name="total_amount"
+                                       readonly="1"
+                                       class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+
+                        <!-- Assignment -->
+                        <page string="Assignment">
+                            <group>
+                                <group string="Vendor">
+                                    <field name="vendor_id"/>
+                                </group>
+                            </group>
+
+                            <group string="Assigned Members">
+                                <field name="assignment_line_ids">
+                                    <list editable="bottom">
+                                        <field name="member_id"/>
+                                        <field name="task"/>
+                                        <field name="role"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Booking Action -->
+    <record id="action_seva_booking"
+            model="ir.actions.act_window">
+
+        <field name="name">Bookings</field>
+        <field name="res_model">seva.booking</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+</odoo>

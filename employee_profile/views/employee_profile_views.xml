@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-
         <!-- Employee Profile List View -->
         <record id="employee_profile_view_list" model="ir.ui.view">
             <field name="name">employee.profile.list</field>
@@ -11,9 +10,11 @@
                     <field name="user_avatar"
                            widget="image"
                            options="{'size': [40, 40]}"/>
+
                     <field name="user_id"/>
                     <field name="department_name"/>
                     <field name="phone_number" optional="show"/>
+
                     <field name="employment_type" widget="badge"
                            decoration-info="employment_type=='employment'"
                            decoration-warning="employment_type=='manager'"
@@ -32,7 +33,7 @@
             <field name="arch" type="xml">
                 <form string="Employee Profile">
                     <header>
-                        <field name="active"
+                        <field name="active" string="Active"
                                widget="boolean_toggle"/>
                     </header>
                     <sheet>
@@ -101,13 +102,13 @@
 
                                 <!-- Department -->
                                 <div>
-                                    <span class="text-muted">Department:</span>
+                                    <span class="text-muted">Department: </span>
                                     <field name="department_name"/>
                                 </div>
 
                                 <!-- Phone -->
                                 <div>
-                                    <span class="text-muted">Phone:</span>
+                                    <span class="text-muted">Phone: </span>
                                     <field name="phone_number"/>
                                 </div>
 
